@@ -1,0 +1,4 @@
+# Cloudflare Pages applies "pretty URLs" (308 redirect away from .html) to
+# static files. Google Search Console requires the verification file to be
+# served 200 at its exact .html URL, so rewrite internally instead of redirect.
+/google9267b2156ca5af4e.html /google9267b2156ca5af4e 200
