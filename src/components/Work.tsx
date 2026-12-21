@@ -1,12 +1,13 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 
 import { projects, type Project } from '../data/profile'
 import { gsap } from '../lib/gsap'
 import { useInView } from '../lib/hooks'
+import { lazyClient } from '../lib/lazy'
 import { MaskLines, Reveal } from './ui/Reveal'
 import { SectionHead } from './ui/SectionHead'
 
-const ProjectStage = lazy(() => import('../three/ProjectStage').then((module) => ({ default: module.ProjectStage })))
+const ProjectStage = lazyClient(() => import('../three/ProjectStage').then((module) => ({ default: module.ProjectStage })))
 
 function WorkPanel({ project, progress }: { project: Project; progress: React.RefObject<number> }) {
   const [viewerRef, viewerVisible] = useInView<HTMLDivElement>({ rootMargin: '220px', once: false })
@@ -66,7 +67,7 @@ function WorkPanel({ project, progress }: { project: Project; progress: React.Re
           className="btn"
           href={project.repo}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           data-cursor={`Open ${project.repoLabel}`}
         >
           GitHub
@@ -171,12 +172,11 @@ export function Work() {
             className="link-u link-u--ember"
             href="https://github.com/Sushanth18052005"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
           >
             GitHub
           </a>
-          . Source for the two medical projects is private while the patent is under examination — happy to walk
-          through the architecture on a call.
+          . Full source and architecture walkthroughs are available on request.
         </p>
       </Reveal>
     </section>

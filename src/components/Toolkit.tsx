@@ -1,11 +1,12 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 
 import { toolkit } from '../data/profile'
 import { useInView } from '../lib/hooks'
+import { lazyClient } from '../lib/lazy'
 import { MaskLines, RevealGroup } from './ui/Reveal'
 import { SectionHead } from './ui/SectionHead'
 
-const ToolkitOrb = lazy(() => import('../three/ToolkitOrb').then((module) => ({ default: module.ToolkitOrb })))
+const ToolkitOrb = lazyClient(() => import('../three/ToolkitOrb').then((module) => ({ default: module.ToolkitOrb })))
 
 export function Toolkit() {
   const [orbRef, orbVisible] = useInView<HTMLDivElement>({ rootMargin: '180px', once: false })

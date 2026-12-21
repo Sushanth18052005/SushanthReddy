@@ -13,10 +13,12 @@ export function Experience() {
             <article className="exp__item" key={role.company}>
               <div className="exp__meta">
                 <span className="exp__period">{role.period}</span>
-                <span className="exp__live">
-                  <i aria-hidden="true" />
-                  Current
-                </span>
+                {role.current ? (
+                  <span className="exp__live">
+                    <i aria-hidden="true" />
+                    Current
+                  </span>
+                ) : null}
                 <span className="lab">{role.location}</span>
               </div>
 
@@ -26,16 +28,18 @@ export function Experience() {
                 <div className="exp__role">
                   <span className="lab lab--ember">{role.role}</span>
                   <span className="exp__role-sep" aria-hidden="true" />
-                  <span className="lab">Model engineering &amp; evaluation</span>
+                  <span className="lab">{role.focus}</span>
                 </div>
 
                 <p className="body-text">{role.summary}</p>
 
-                <RevealGroup className="exp__points" stagger={0.09}>
+                <div className="exp__points" data-reveal-group data-reveal-stagger={0.09}>
                   {role.points.map((point, index) => (
-                    <li key={index}>{point}</li>
+                    <p className="exp__point" key={index}>
+                      {point}
+                    </p>
                   ))}
-                </RevealGroup>
+                </div>
 
                 <Reveal className="exp__highlight" kind="fade">
                   <span className="lab lab--bright">Shipped inside the role</span>

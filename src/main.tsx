@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 
 import '@fontsource-variable/inter'
 import '@fontsource-variable/fraunces/standard.css'
@@ -15,7 +15,9 @@ if (!root) {
 }
 
 /* Reveal primitives hide content until GSAP animates it in. Flagging the root
- * first means the hide only ever applies when JavaScript is actually running. */
+ * first means the hide only ever applies when JavaScript is actually running.
+ * The build prerenders markup into #root, so hydration (not a fresh render)
+ * keeps the server HTML and immediately attaches interactivity. */
 document.documentElement.classList.add('js-ready')
 
 const prefersReducedMotion =
@@ -25,8 +27,17 @@ if (prefersReducedMotion) {
   document.documentElement.classList.add('reduced-motion')
 }
 
-createRoot(root).render(
+const tree = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 )
+
+// The production build prerenders the app into #root, in which case hydration
+// must attach to that markup. In dev the marker is only a comment node, so
+// there is no element child and a fresh client render is the right path.
+if (root.firstElementChild !== null) {
+  hydrateRoot(root, tree)
+} else {
+  createRoot(root).render(tree)
+}

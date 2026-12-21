@@ -1,11 +1,54 @@
+# Sushanth Reddy — portfolio
+# Canonical: https://sushanth-reddy.vercel.app/
+# All crawlers, including AI answer engines, may read and cite this public portfolio.
+
 User-agent: *
 Allow: /
+Disallow: /assets/*.map
 
-# Let AI/search crawlers read everything — this is a public portfolio.
 User-agent: Googlebot
 Allow: /
 
+User-agent: Googlebot-Image
+Allow: /
+
 User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://sushanth-reddy.vercel.app/sitemap.xml

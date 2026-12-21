@@ -5,11 +5,13 @@ import { prefersReducedMotion } from './scroll'
 
 /** Latest matchMedia value for prefers-reduced-motion, kept in sync. */
 export function usePrefersReducedMotion(): boolean {
-  const [reduced, setReduced] = useState(() => prefersReducedMotion())
+  // Initial value must match the prerendered HTML; the query is resolved on mount.
+  const [reduced, setReduced] = useState(false)
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
     const onChange = (event: MediaQueryListEvent) => setReduced(event.matches)
+    setReduced(mq.matches)
     mq.addEventListener('change', onChange)
     return () => mq.removeEventListener('change', onChange)
   }, [])

@@ -74,7 +74,7 @@ export function Preloader({ onDone }: { onDone: () => void }) {
             <p className="preloader__word">Sushanth Reddy</p>
           </div>
           <p className="preloader__mid-note">
-            Computer vision, medical imaging and applied generative AI — Hyderabad, India.
+            Software engineering, applied AI and generative systems — Hyderabad, India.
           </p>
         </div>
 

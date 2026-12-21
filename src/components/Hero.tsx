@@ -1,13 +1,14 @@
-import { lazy, Suspense, type MouseEvent } from 'react'
+import { Suspense, type MouseEvent } from 'react'
 
 import { hero, heroStats } from '../data/profile'
 import { useInView, useScrollProgressRef } from '../lib/hooks'
+import { lazyClient } from '../lib/lazy'
 import { scrollToTarget } from '../lib/scroll'
 import { Magnetic } from './ui/Magnetic'
 import { MaskLines, RevealGroup } from './ui/Reveal'
 
 /* three.js is fetched in its own chunk so the type and layout paint first. */
-const HeroField = lazy(() => import('../three/HeroField').then((module) => ({ default: module.HeroField })))
+const HeroField = lazyClient(() => import('../three/HeroField').then((module) => ({ default: module.HeroField })))
 
 export function Hero() {
   const [sectionRef, progress] = useScrollProgressRef<HTMLElement>('top top', 'bottom top')

@@ -4,7 +4,7 @@ import { navLinks, profile } from '../data/profile'
 import { ScrollTrigger } from '../lib/gsap'
 import { lockScroll, scrollToTarget } from '../lib/scroll'
 
-export function Nav({ activeId }: { activeId: string }) {
+export function Nav({ activeId, onOpenResume }: { activeId: string; onOpenResume: () => void }) {
   const bar = useRef<HTMLSpanElement | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
@@ -71,7 +71,17 @@ export function Nav({ activeId }: { activeId: string }) {
               <i aria-hidden="true" />
               {profile.status.label}
             </span>
-            <a className="btn btn--solid nav__cta" href={profile.resumeUrl} download>
+            <a
+              className="btn btn--solid nav__cta"
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener"
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+                event.preventDefault()
+                onOpenResume()
+              }}
+            >
               Résumé
             </a>
             <button
@@ -101,10 +111,10 @@ export function Nav({ activeId }: { activeId: string }) {
           ))}
         </nav>
         <div className="menu__foot">
-          <a className="link-u lab lab--bright" href={profile.github} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
+          <a className="link-u lab lab--bright" href={profile.github} target="_blank" rel="me noopener noreferrer" tabIndex={open ? 0 : -1}>
             GitHub
           </a>
-          <a className="link-u lab lab--bright" href={profile.linkedin} target="_blank" rel="noreferrer" tabIndex={open ? 0 : -1}>
+          <a className="link-u lab lab--bright" href={profile.linkedin} target="_blank" rel="me noopener noreferrer" tabIndex={open ? 0 : -1}>
             LinkedIn
           </a>
           <a className="link-u lab lab--bright" href={`mailto:${profile.email}`} tabIndex={open ? 0 : -1}>

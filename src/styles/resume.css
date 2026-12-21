@@ -1,0 +1,331 @@
+/* ------------------------------------------------------------------ *
+ * Résumé preview dialog
+ * ------------------------------------------------------------------ */
+
+.resume {
+  width: min(1180px, calc(100vw - 2.5rem));
+  height: min(920px, calc(100dvh - 2.5rem));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--ink-1);
+  color: var(--bone);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition:
+    opacity 0.3s linear,
+    transform 0.55s var(--ease-out-expo);
+}
+
+.resume.is-open {
+  opacity: 1;
+  transform: none;
+}
+
+.resume::backdrop {
+  background: rgba(4, 4, 6, 0.78);
+  backdrop-filter: blur(9px) saturate(120%);
+  opacity: 0;
+  transition: opacity 0.35s linear;
+}
+
+.resume.is-open::backdrop {
+  opacity: 1;
+}
+
+.resume__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.resume__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-shrink: 0;
+  padding: 0.95rem clamp(1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.resume__bar-lead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.resume__file {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resume__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone-2);
+  transition:
+    border-color 0.3s linear,
+    color 0.3s linear;
+}
+
+.resume__close:hover {
+  border-color: var(--ember);
+  color: var(--bone);
+}
+
+.resume__close kbd {
+  font: inherit;
+  font-size: 0.5625rem;
+  padding: 0.12rem 0.32rem;
+  border: 1px solid var(--line);
+  color: var(--faint);
+}
+
+.resume__close-x {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.resume__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 280px);
+  flex: 1;
+  min-height: 0;
+}
+
+.resume__preview {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1rem, 2.4vw, 2.2rem);
+  background:
+    radial-gradient(80% 60% at 50% 0%, rgba(241, 237, 229, 0.05), transparent 70%),
+    var(--ink-2);
+}
+
+.resume__pages {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.resume__page {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border-radius: 2px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.resume__state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 1.5rem;
+  background: rgba(14, 14, 18, 0.86);
+  backdrop-filter: blur(5px);
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+  text-align: center;
+}
+
+.resume__spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  border-top-color: var(--ember);
+  animation: resume-spin 0.9s linear infinite;
+}
+
+@keyframes resume-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.resume__state--error p {
+  max-width: 30ch;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0;
+  line-height: 1.65;
+  text-transform: none;
+  color: var(--bone-2);
+}
+
+.resume__state--error .link-u {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.resume__side {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  min-height: 0;
+  overflow: auto;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+  border-left: 1px solid var(--line);
+  background: linear-gradient(180deg, var(--ink-1), var(--ink-0));
+}
+
+.resume__side-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.resume__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 2.6vw, 2.4rem);
+  font-weight: 380;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.resume__meta {
+  font-size: 0.8125rem;
+  line-height: 1.7;
+  color: var(--bone-2);
+}
+
+.resume__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.resume__actions .btn {
+  justify-content: space-between;
+  width: 100%;
+}
+
+.resume__note {
+  margin-top: auto;
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--faint);
+}
+
+html.reduced-motion .resume,
+html.reduced-motion .resume::backdrop {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume,
+  .resume::backdrop {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume,
+  .resume::backdrop {
+    transition: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .resume {
+    width: 100vw;
+    height: 100dvh;
+    border: 0;
+    transform: none;
+  }
+
+  .resume.is-open {
+    transform: none;
+  }
+
+  .resume__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .resume__side {
+    order: -1;
+    gap: 0.9rem;
+    overflow: visible;
+    padding: 1rem 1.25rem;
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--ink-1);
+  }
+
+  .resume__side-copy {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .resume__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .resume__actions .btn {
+    flex: 1 1 140px;
+    width: auto;
+    padding: 0.85rem 0.95rem;
+    font-size: 0.625rem;
+  }
+
+  .resume__note {
+    display: none;
+  }
+
+  .resume__close kbd {
+    display: none;
+  }
+
+  .resume__preview {
+    padding: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .resume__file {
+    display: none;
+  }
+}

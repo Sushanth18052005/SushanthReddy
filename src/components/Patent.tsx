@@ -1,11 +1,12 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 
 import { patent } from '../data/profile'
 import { useInView, useScrollProgressRef } from '../lib/hooks'
+import { lazyClient } from '../lib/lazy'
 import { MaskLines, Reveal, RevealGroup } from './ui/Reveal'
 import { SectionHead } from './ui/SectionHead'
 
-const VolumeScan = lazy(() => import('../three/VolumeScan').then((module) => ({ default: module.VolumeScan })))
+const VolumeScan = lazyClient(() => import('../three/VolumeScan').then((module) => ({ default: module.VolumeScan })))
 
 export function Patent() {
   const [sectionRef, progress] = useScrollProgressRef<HTMLElement>('top bottom', 'bottom top')
@@ -57,7 +58,7 @@ export function Patent() {
                   className="btn"
                   href={patent.verifyUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   data-cursor="Search IP India"
                 >
                   {patent.verifyLabel}

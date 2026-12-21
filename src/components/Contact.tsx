@@ -27,7 +27,7 @@ function useLocalTime(): string {
   return time
 }
 
-export function Contact() {
+export function Contact({ onOpenResume }: { onOpenResume: () => void }) {
   const time = useLocalTime()
   const [copied, setCopied] = useState(false)
 
@@ -87,11 +87,14 @@ export function Contact() {
           <div className="contact__col">
             <span className="lab">Elsewhere</span>
             <div className="contact__val contact__val--row">
-              <a className="link-u link-u--ember" href={profile.github} target="_blank" rel="noreferrer">
+              <a className="link-u link-u--ember" href={profile.github} target="_blank" rel="noopener noreferrer me">
                 github.com/Sushanth18052005
               </a>
-              <a className="link-u link-u--ember" href={profile.linkedin} target="_blank" rel="noreferrer">
+              <a className="link-u link-u--ember" href={profile.linkedin} target="_blank" rel="noopener noreferrer me">
                 linkedin.com/in/sushanth-reddy-peddireddy
+              </a>
+              <a className="link-u link-u--ember" href={profile.leetcode} target="_blank" rel="noopener noreferrer me">
+                leetcode.com/u/SushanthReddy2005
               </a>
             </div>
           </div>
@@ -100,7 +103,7 @@ export function Contact() {
             <span className="lab">Based in</span>
             <div className="contact__val contact__val--row">
               <span>
-                {profile.location} — B.Tech {education.short}, class of 2026
+                {profile.location} — B.Tech {education.short}, graduated 2026
               </span>
               <span className="contact__clock">
                 {time} <span className="muted">IST</span>
@@ -111,8 +114,26 @@ export function Contact() {
 
         <Reveal className="contact__actions" kind="fade">
           <Magnetic>
-            <a className="btn btn--solid" href={profile.resumeUrl} download>
-              Download résumé
+            <a
+              className="btn btn--solid"
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noopener"
+              onClick={(event) => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return
+                event.preventDefault()
+                onOpenResume()
+              }}
+            >
+              Preview résumé
+              <span className="btn__arrow" aria-hidden="true">
+                ↗
+              </span>
+            </a>
+          </Magnetic>
+          <Magnetic strength={0.16}>
+            <a className="btn" href={profile.resumeUrl} download="Sushanth_Reddy_Resume.pdf">
+              Download PDF
               <span className="btn__arrow" aria-hidden="true">
                 ↓
               </span>

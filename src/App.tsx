@@ -4,6 +4,7 @@ import { Chrome } from './components/Chrome'
 import { Contact, Footer } from './components/Contact'
 import { Cursor } from './components/Cursor'
 import { Experience } from './components/Experience'
+import { Faq } from './components/Faq'
 import { Hero } from './components/Hero'
 import { Nav } from './components/Nav'
 import { Patent } from './components/Patent'
@@ -11,6 +12,7 @@ import { Preloader } from './components/Preloader'
 import { Profile } from './components/Profile'
 import { Rail } from './components/Rail'
 import { Recognition } from './components/Recognition'
+import { ResumeDialog } from './components/ResumeDialog'
 import { Ticker } from './components/Ticker'
 import { Toolkit } from './components/Toolkit'
 import { Work } from './components/Work'
@@ -25,10 +27,13 @@ const SECTION_IDS = navLinks.map((link) => link.id)
 export default function App() {
   const reduced = usePrefersReducedMotion()
   const [loaded, setLoaded] = useState(false)
+  const [resumeOpen, setResumeOpen] = useState(false)
   const ready = reduced || loaded
   const activeId = useActiveSection(SECTION_IDS)
 
   const handlePreloaderDone = useCallback(() => setLoaded(true), [])
+  const openResume = useCallback(() => setResumeOpen(true), [])
+  const closeResume = useCallback(() => setResumeOpen(false), [])
 
   useEffect(() => {
     startSmoothScroll()
@@ -68,7 +73,7 @@ export default function App() {
 
       <Chrome />
       <Cursor />
-      <Nav activeId={activeId} />
+      <Nav activeId={activeId} onOpenResume={openResume} />
       <Rail activeId={activeId} />
 
       <main>
@@ -80,10 +85,13 @@ export default function App() {
         <Work />
         <Toolkit />
         <Recognition />
-        <Contact />
+        <Faq />
+        <Contact onOpenResume={openResume} />
       </main>
 
       <Footer />
+
+      {resumeOpen ? <ResumeDialog onClose={closeResume} /> : null}
     </div>
   )
 }
